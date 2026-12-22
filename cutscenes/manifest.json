@@ -1,0 +1,5 @@
+{
+  "note": "Drop cutscene-1.mp4 or cutscene-2.mp4 into public/cutscenes/ and set its path below to override the real-time 3D cutscene.",
+  "cutscene1": null,
+  "cutscene2": null
+}

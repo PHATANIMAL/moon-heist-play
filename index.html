@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>MOON HEIST (2051)</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%238c4bff'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-lxj-tu2T.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-8bIuA7ZZ.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="speed-lines"></div>
+      <div id="visor-overlay"></div>
+
+      <!-- Title Screen -->
+      <div id="title-screen" class="screen active">
+        <div class="title-bg-glow"></div>
+        <div class="title-content">
+          <div class="title-eyebrow">O'NEILL COLONY // YEAR 2051 // UNTETHERED</div>
+          <h1 class="title-logo">MOON HEIST</h1>
+          <p class="title-sub">
+            RECOVER THE LAPTOP · CRACK THE ICE LAB · CLAIM THE PURPLE SHELL
+          </p>
+          <div class="title-actions">
+            <button id="btn-play-campaign" class="btn-primary">
+              <span>PLAY CAMPAIGN</span>
+            </button>
+          </div>
+          <div class="level-select">
+            <button class="btn-level" data-level="1">
+              <span class="lvl-tag">ACT I</span>
+              <span class="lvl-name">HIGHWAY ESCAPE</span>
+            </button>
+            <button class="btn-level" data-level="2">
+              <span class="lvl-tag">ACT II</span>
+              <span class="lvl-name">ICE LAB BREAK-IN</span>
+            </button>
+            <button class="btn-level" data-level="3">
+              <span class="lvl-tag">ACT III</span>
+              <span class="lvl-name">SUIT UP · FLIGHT</span>
+            </button>
+          </div>
+          <div class="title-controls-hint">
+            DESKTOP: WASD / ARROWS · SHIFT BOOST · SPACE DASH/UP · LMB FIRE · E SPECIAL · C CAM
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Game Minimalist HUD -->
+      <div id="hud" class="hidden">
+        <!-- Top bar -->
+        <div class="hud-top">
+          <div class="hud-top-left">
+            <div class="hud-act-badge" id="hud-act-badge">ACT I // HIGHWAY ESCAPE</div>
+            <div class="hud-objective" id="hud-objective">OUTRUN CORP PURSUIT</div>
+            <div class="hud-bar-wrap" id="hud-health-wrap">
+              <span class="hud-bar-label" id="hud-health-label">INTEGRITY</span>
+              <div class="hud-bar"><div class="hud-bar-fill" id="hud-health-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="hud-top-center" id="hud-boss-wrap">
+            <div class="boss-title" id="hud-boss-name">THE WARDEN // CORP INTERCEPTOR</div>
+            <div class="boss-bar"><div class="boss-bar-fill" id="hud-boss-fill"></div></div>
+            <div class="boss-status" id="hud-boss-status">[ SHOULDER ARMOUR INTACT ]</div>
+          </div>
+
+          <div class="hud-top-right">
+            <div class="pez-chip" id="hud-pez-chip">
+              <span class="pez-dot"></span>
+              <span class="pez-label">PEZ Q-LINK</span>
+            </div>
+            <button id="btn-cam-toggle" class="hud-mini-btn hidden" title="Toggle Camera (C)">CAM</button>
+            <button id="btn-mute" class="hud-mini-btn" title="Toggle Audio (M)">SFX</button>
+            <button id="btn-menu" class="hud-mini-btn" title="Level Select">MENU</button>
+          </div>
+        </div>
+
+        <!-- Level 1 Progress Strip -->
+        <div id="hud-escape-strip" class="hidden">
+          <div class="escape-meta">
+            <span id="hud-biome-label">COASTAL COLONY HIGHWAY</span>
+            <span id="hud-escape-pct">0%</span>
+          </div>
+          <div class="escape-bar"><div class="escape-bar-fill" id="hud-escape-fill"></div></div>
+        </div>
+
+        <!-- Level 3 Visor Telemetry (Left Speedometer / Right Altimeter) -->
+        <div id="hud-flight-left" class="flight-telemetry hidden">
+          <div class="telemetry-value" id="hud-speed-val">180</div>
+          <div class="telemetry-unit">KM/H</div>
+          <div class="boost-meter-label">THRUST</div>
+          <div class="boost-meter"><div class="boost-meter-fill" id="hud-boost-fill"></div></div>
+        </div>
+
+        <div id="hud-flight-right" class="flight-telemetry hidden">
+          <div class="telemetry-value" id="hud-alt-val">42</div>
+          <div class="telemetry-unit">M ALT</div>
+          <div class="overcharge-label" id="hud-overcharge-label">OVERCHARGE READY</div>
+          <div class="boost-meter"><div class="boost-meter-fill overcharge" id="hud-overcharge-fill"></div></div>
+        </div>
+
+        <!-- Reticle (Act II & III) -->
+        <div id="hud-reticle" class="hidden">
+          <div class="reticle-ring"></div>
+          <div class="reticle-dot"></div>
+        </div>
+
+        <!-- Bracketed Event Callout -->
+        <div id="hud-callout" class="hidden"></div>
+
+        <!-- Interactive Prompt -->
+        <div id="hud-prompt" class="hidden"></div>
+
+        <!-- Crew / Pez Radio Subtitle -->
+        <div id="hud-radio" class="hidden">
+          <span class="radio-speaker" id="hud-radio-speaker">PEZ</span>
+          <span class="radio-text" id="hud-radio-text"></span>
+        </div>
+      </div>
+
+      <!-- Cutscene Overlay (MP4 or Real-Time 3D Letterbox) -->
+      <div id="cutscene-overlay" class="hidden">
+        <video id="cutscene-video" playsinline class="hidden"></video>
+        <div class="letterbox top"></div>
+        <div class="letterbox bottom">
+          <div class="cutscene-sub-wrap">
+            <div class="cutscene-tag" id="cutscene-tag">TRANSMISSION // 2051</div>
+            <div class="cutscene-speaker" id="cutscene-speaker">PEZ</div>
+            <div class="cutscene-text" id="cutscene-text"></div>
+          </div>
+          <button id="btn-skip-cutscene" class="btn-skip">SKIP ▸</button>
+        </div>
+      </div>
+
+      <!-- Touch Controls Container (shown on touch / narrow screens during gameplay) -->
+      <div id="touch-controls" class="hidden">
+        <!-- Act I Touch -->
+        <div id="touch-act1" class="touch-layer hidden">
+          <div class="touch-left-steer">
+            <button id="t-left" class="t-btn t-steer">◀</button>
+            <button id="t-right" class="t-btn t-steer">▶</button>
+          </div>
+          <div class="touch-right-stack">
+            <button id="t-boost1" class="t-btn t-accent">BOOST</button>
+            <button id="t-cam1" class="t-btn t-small">CAM</button>
+          </div>
+        </div>
+
+        <!-- Act II Touch -->
+        <div id="touch-act2" class="touch-layer hidden">
+          <div id="joy-act2" class="touch-joystick">
+            <div class="joy-base"><div class="joy-knob" id="joy-knob-2"></div></div>
+          </div>
+          <div class="touch-right-grid">
+            <button id="t-fire2" class="t-btn t-accent">FIRE</button>
+            <button id="t-dash2" class="t-btn">DASH</button>
+            <button id="t-pez2" class="t-btn t-small">PEZ</button>
+            <button id="t-use2" class="t-btn t-small">BREACH</button>
+          </div>
+        </div>
+
+        <!-- Act III Touch -->
+        <div id="touch-act3" class="touch-layer hidden">
+          <div id="joy-act3" class="touch-joystick">
+            <div class="joy-base"><div class="joy-knob" id="joy-knob-3"></div></div>
+          </div>
+          <div class="touch-right-grid">
+            <button id="t-boost3" class="t-btn t-accent">BOOST</button>
+            <button id="t-fire3" class="t-btn t-warn">FIRE</button>
+            <button id="t-up3" class="t-btn t-small">UP ▲</button>
+            <button id="t-over3" class="t-btn t-small t-purple">BEAM</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory / Mission Complete Overlay -->
+      <div id="victory-screen" class="screen hidden">
+        <div class="title-content">
+          <div class="title-eyebrow">LAUNCH CORRIDOR OPEN // MARS &amp; MOON NEXT</div>
+          <h2 class="title-logo victory-logo">HEIST ONLINE</h2>
+          <p class="title-sub" id="victory-summary">
+            THE WARDEN IS DOWN. PRO, PEZ, AND THE PURPLE SHELL ARE CLEAR FOR LUNAR ORBIT.
+          </p>
+          <div class="title-actions">
+            <button id="btn-replay-all" class="btn-primary"><span>PLAY AGAIN</span></button>
+          </div>
+          <div class="level-select">
+            <button class="btn-level" data-level="1"><span class="lvl-tag">ACT I</span><span class="lvl-name">HIGHWAY ESCAPE</span></button>
+            <button class="btn-level" data-level="2"><span class="lvl-tag">ACT II</span><span class="lvl-name">ICE LAB</span></button>
+            <button class="btn-level" data-level="3"><span class="lvl-tag">ACT III</span><span class="lvl-name">SUIT UP</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
