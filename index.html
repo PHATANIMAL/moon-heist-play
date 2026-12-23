@@ -14,8 +14,8 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-cLv6ts6R.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C08lawLE.css">
+    <script type="module" crossorigin src="./assets/index-B6SiMyhH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DwBg4pl-.css">
   </head>
   <body>
     <div id="app">
@@ -27,6 +27,7 @@
       <canvas id="game-canvas"></canvas>
       <div id="speed-lines"></div>
       <div id="visor-overlay"></div>
+      <div id="film-vignette"></div>
 
       <!-- Title Screen -->
       <div id="title-screen" class="screen active">
@@ -45,19 +46,19 @@
           <div class="level-select">
             <button class="btn-level" data-level="1">
               <span class="lvl-tag">ACT I</span>
-              <span class="lvl-name">HIGHWAY ESCAPE</span>
+              <span class="lvl-name">HIGHWAY</span>
             </button>
             <button class="btn-level" data-level="2">
               <span class="lvl-tag">ACT II</span>
-              <span class="lvl-name">ICE LAB BREAK-IN</span>
+              <span class="lvl-name">ICE LAB FPS</span>
             </button>
             <button class="btn-level" data-level="3">
               <span class="lvl-tag">ACT III</span>
-              <span class="lvl-name">SUIT UP · FLIGHT</span>
+              <span class="lvl-name">MECH FLIGHT</span>
             </button>
           </div>
           <div class="title-controls-hint">
-            DESKTOP: WASD MOVE · MOUSE LOOK (ACT II FPS) · SHIFT BOOST · SPACE DASH/UP · LMB FIRE · E SPECIAL · C CAM
+            DESKTOP: WASD MOVE · LMB/F FIRE · RMB/Q RAIL · E EMP/BEAM · P AUTO-DRIVE · SPACE DRIFT/DASH · C COCKPIT
           </div>
         </div>
       </div>
@@ -86,6 +87,7 @@
               <span class="pez-dot"></span>
               <span class="pez-label">PEZ Q-LINK</span>
             </div>
+            <button id="btn-autopilot" class="hud-mini-btn hidden" title="Toggle Auto-Drive (P)">AUTO: OFF</button>
             <button id="btn-cam-toggle" class="hud-mini-btn hidden" title="Toggle Camera (C)">CAM</button>
             <button id="btn-mute" class="hud-mini-btn" title="Toggle Audio (M)">SFX</button>
             <button id="btn-menu" class="hud-mini-btn" title="Level Select">MENU</button>
@@ -115,7 +117,7 @@
           </div>
           <div class="boost-meter"><div class="boost-meter-fill overcharge" id="hud-drive-nitro"></div></div>
         </div>
-        <div id="drive-controls-hint" class="hidden">W GAS · S BRAKE · A/D STEER · SPACE DRIFT · SHIFT BOOST · C CAM</div>
+        <div id="drive-controls-hint" class="hidden">W GAS · S BRAKE · A/D STEER · LMB/F TURRET · E EMP · P AUTO-DRIVE · C COCKPIT</div>
 
         <!-- Level 3 Visor Telemetry (Left Speedometer / Right Altimeter) -->
         <div id="hud-flight-left" class="flight-telemetry hidden">
@@ -172,9 +174,16 @@
       <div id="touch-controls" class="hidden">
         <!-- Act I Touch -->
         <div id="touch-act1" class="touch-layer hidden">
-          <div class="touch-left-steer">
-            <button id="t-left" class="t-btn t-steer">◀</button>
-            <button id="t-right" class="t-btn t-steer">▶</button>
+          <div class="touch-left-stack">
+            <div class="touch-combat-row">
+              <button id="t-auto1" class="t-btn t-small">AUTO</button>
+              <button id="t-fire1" class="t-btn t-small t-accent">FIRE</button>
+              <button id="t-emp1" class="t-btn t-small t-purple">EMP</button>
+            </div>
+            <div class="touch-left-steer">
+              <button id="t-left" class="t-btn t-steer">◀</button>
+              <button id="t-right" class="t-btn t-steer">▶</button>
+            </div>
           </div>
           <div class="touch-right-drive">
             <div class="touch-drive-top">
@@ -196,7 +205,8 @@
           </div>
           <div class="touch-right-grid">
             <button id="t-fire2" class="t-btn t-accent">FIRE</button>
-            <button id="t-dash2" class="t-btn">DASH</button>
+            <button id="t-rail2" class="t-btn t-purple">RAIL</button>
+            <button id="t-dash2" class="t-btn t-small">DASH</button>
             <button id="t-pez2" class="t-btn t-small">PEZ</button>
             <button id="t-use2" class="t-btn t-small">BREACH</button>
           </div>
@@ -212,6 +222,34 @@
             <button id="t-fire3" class="t-btn t-warn">FIRE</button>
             <button id="t-up3" class="t-btn t-small">UP ▲</button>
             <button id="t-over3" class="t-btn t-small t-purple">BEAM</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Pause / Quick Act Select Overlay -->
+      <div id="pause-menu" class="screen hidden">
+        <div class="pause-panel">
+          <div class="title-eyebrow">MISSION PAUSED // QUICK ACT SELECT</div>
+          <h2 class="pause-title">MOON HEIST</h2>
+          <p class="title-sub">JUMP STRAIGHT TO ANY ACT OR RESUME CURRENT SECTOR</p>
+          <div class="level-select">
+            <button class="btn-level" data-level="1">
+              <span class="lvl-tag">ACT I</span>
+              <span class="lvl-name">HIGHWAY</span>
+            </button>
+            <button class="btn-level" data-level="2">
+              <span class="lvl-tag">ACT II</span>
+              <span class="lvl-name">ICE LAB FPS</span>
+            </button>
+            <button class="btn-level" data-level="3">
+              <span class="lvl-tag">ACT III</span>
+              <span class="lvl-name">MECH FLIGHT</span>
+            </button>
+          </div>
+          <div class="pause-actions">
+            <button id="btn-pause-resume" class="btn-primary"><span>RESUME</span></button>
+            <button id="btn-pause-title" class="hud-mini-btn pause-title-btn">TITLE SCREEN</button>
           </div>
         </div>
       </div>
