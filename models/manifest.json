@@ -1,9 +1,15 @@
 {
   "models": [
     "cryo-drone.glb",
+    "env/canyon-spire.glb",
+    "env/cyber-tower.glb",
+    "env/holo-arch.glb",
+    "env/ice-lab-bunker.glb",
+    "env/ice-pillar-relay.glb",
     "getaway-coupe.glb",
     "ice-vault.glb",
     "pulse-rifle-fp.glb",
-    "vesper-mech.glb"
+    "vesper-mech.glb",
+    "warden-boss.glb"
   ]
 }
