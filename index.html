@@ -14,8 +14,8 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-B6SiMyhH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DwBg4pl-.css">
+    <script type="module" crossorigin src="./assets/index-Dg4qrxP0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BeQqROGG.css">
   </head>
   <body>
     <div id="app">
@@ -25,6 +25,7 @@
       <div id="loading-text">LOADING ASSETS</div>
     </div>
       <canvas id="game-canvas"></canvas>
+      <video id="decart-overlay-video" class="hidden" autoplay playsinline muted></video>
       <div id="speed-lines"></div>
       <div id="visor-overlay"></div>
       <div id="film-vignette"></div>
@@ -42,6 +43,7 @@
             <button id="btn-play-campaign" class="btn-primary">
               <span>PLAY CAMPAIGN</span>
             </button>
+            <button class="hud-mini-btn btn-open-decart title-decart-btn">HYPERREAL OVERLAY (BETA)</button>
           </div>
           <div class="level-select">
             <button class="btn-level" data-level="1">
@@ -118,6 +120,7 @@
           <div class="boost-meter"><div class="boost-meter-fill overcharge" id="hud-drive-nitro"></div></div>
         </div>
         <div id="drive-controls-hint" class="hidden">W GAS · S BRAKE · A/D STEER · LMB/F TURRET · E EMP · P AUTO-DRIVE · C COCKPIT</div>
+        <div id="flight-controls-hint" class="hidden">SPACE/E UP · C/CTRL DOWN · WASD FLY · SHIFT BOOST · LMB FIRE</div>
 
         <!-- Level 3 Visor Telemetry (Left Speedometer / Right Altimeter) -->
         <div id="hud-flight-left" class="flight-telemetry hidden">
@@ -217,10 +220,11 @@
           <div id="joy-act3" class="touch-joystick">
             <div class="joy-base"><div class="joy-knob" id="joy-knob-3"></div></div>
           </div>
-          <div class="touch-right-grid">
+          <div class="touch-right-grid touch-act3-grid">
             <button id="t-boost3" class="t-btn t-accent">BOOST</button>
             <button id="t-fire3" class="t-btn t-warn">FIRE</button>
-            <button id="t-up3" class="t-btn t-small">UP ▲</button>
+            <button id="t-up3" class="t-btn t-small t-gas">UP ▲</button>
+            <button id="t-down3" class="t-btn t-small t-amber">DOWN ▼</button>
             <button id="t-over3" class="t-btn t-small t-purple">BEAM</button>
           </div>
         </div>
@@ -249,7 +253,34 @@
           </div>
           <div class="pause-actions">
             <button id="btn-pause-resume" class="btn-primary"><span>RESUME</span></button>
+            <button class="hud-mini-btn pause-title-btn btn-open-decart">HYPERREAL OVERLAY (BETA)</button>
             <button id="btn-pause-title" class="hud-mini-btn pause-title-btn">TITLE SCREEN</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Hyperreal Neural Video Overlay (Beta — Decart Mirage/Lucy WebRTC) -->
+      <div id="decart-modal" class="screen hidden">
+        <div class="pause-panel decart-panel">
+          <div class="title-eyebrow">LIVE NEURAL VIDEO OVERLAY // DECART LUCY WEBRTC (BETA)</div>
+          <h2 class="pause-title">HYPERREAL OVERLAY</h2>
+          <p class="title-sub">OPTIONAL: PIPE THE LIVE 3D CANVAS TO DECART LUCY (~$0.01–$0.02/SEC). STORED LOCALLY ONLY.</p>
+          <div class="decart-form">
+            <label class="decart-label" for="decart-api-key">DECART API KEY (platform.decart.ai)</label>
+            <input id="decart-api-key" type="password" class="decart-input" placeholder="Paste Decart API key (optional)..." autocomplete="off" />
+            <label class="decart-label" for="decart-preset">STYLE PRESET</label>
+            <select id="decart-preset" class="decart-input">
+              <option value="photoreal_2051">2051 Photoreal (IMAX Cinema)</option>
+              <option value="blade_runner_rain">Blade Runner Rain (Neon Noir)</option>
+              <option value="ue5_cinema">Unreal 5 Cinema (Lumen Ray-Trace)</option>
+            </select>
+            <div id="decart-status" class="decart-status">Overlay OFF — playing natively at 60 FPS on local Higgsfield PBR renderer.</div>
+          </div>
+          <div class="pause-actions">
+            <button id="btn-decart-connect" class="btn-primary"><span>CONNECT LIVE</span></button>
+            <button id="btn-decart-disconnect" class="hud-mini-btn pause-title-btn">DISCONNECT</button>
+            <button id="btn-decart-close" class="hud-mini-btn pause-title-btn">CLOSE</button>
           </div>
         </div>
       </div>

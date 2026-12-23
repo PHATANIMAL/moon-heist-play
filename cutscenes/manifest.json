@@ -1,5 +1,5 @@
 {
-  "note": "Drop cutscene-1.mp4 or cutscene-2.mp4 into public/cutscenes/ and set its path below to override the real-time 3D cutscene.",
-  "cutscene1": null,
-  "cutscene2": null
+  "cutscene1": "./videos/emp-portal.mp4",
+  "cutscene2": "./videos/mech-suitup.mp4",
+  "cutscene3": "./videos/warden-arrival.mp4"
 }

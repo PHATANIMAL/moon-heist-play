@@ -1,5 +1,6 @@
 {
   "models": [
+    "corp-interceptor.glb",
     "cryo-drone.glb",
     "env/canyon-spire.glb",
     "env/cyber-tower.glb",
