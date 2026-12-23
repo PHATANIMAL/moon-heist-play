@@ -14,8 +14,8 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Dg4qrxP0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BeQqROGG.css">
+    <script type="module" crossorigin src="./assets/index-DTYdtNfu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BkEUt4bJ.css">
   </head>
   <body>
     <div id="app">
@@ -120,7 +120,7 @@
           <div class="boost-meter"><div class="boost-meter-fill overcharge" id="hud-drive-nitro"></div></div>
         </div>
         <div id="drive-controls-hint" class="hidden">W GAS · S BRAKE · A/D STEER · LMB/F TURRET · E EMP · P AUTO-DRIVE · C COCKPIT</div>
-        <div id="flight-controls-hint" class="hidden">SPACE/E UP · C/CTRL DOWN · WASD FLY · SHIFT BOOST · LMB FIRE</div>
+        <div id="flight-controls-hint" class="hidden">MOUSE AIM TO FLY · WASD/ARROWS STEER &amp; DIVE · SHIFT BOOST · CLICK FIRE · E BEAM</div>
 
         <!-- Level 3 Visor Telemetry (Left Speedometer / Right Altimeter) -->
         <div id="hud-flight-left" class="flight-telemetry hidden">
@@ -145,6 +145,11 @@
 
         <!-- FPS hit-marker ticks + pointer-lock hint (Act II) -->
         <div id="hud-hitmarker" class="hidden"><i></i><i></i><i></i><i></i></div>
+        <div id="flight-reticle" class="hidden">
+          <div class="fr-ring"></div>
+          <div class="fr-dot"></div>
+          <div class="fr-lock">LOCK</div>
+        </div>
         <div id="fps-lock-hint" class="hidden">CLICK TO LOCK AIM · DRAG TO LOOK · ESC TO UNLOCK</div>
         <!-- Bracketed Event Callout -->
         <div id="hud-callout" class="hidden"></div>
