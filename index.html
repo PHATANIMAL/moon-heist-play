@@ -14,11 +14,16 @@
       href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-lxj-tu2T.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-8bIuA7ZZ.css">
+    <script type="module" crossorigin src="./assets/index-B7LX9Zi8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D3vAfeId.css">
   </head>
   <body>
     <div id="app">
+    <div id="loading-screen">
+      <div class="loading-title">MOON HEIST</div>
+      <div class="loading-bar"><div id="loading-fill"></div></div>
+      <div id="loading-text">LOADING ASSETS</div>
+    </div>
       <canvas id="game-canvas"></canvas>
       <div id="speed-lines"></div>
       <div id="visor-overlay"></div>
@@ -52,7 +57,7 @@
             </button>
           </div>
           <div class="title-controls-hint">
-            DESKTOP: WASD / ARROWS · SHIFT BOOST · SPACE DASH/UP · LMB FIRE · E SPECIAL · C CAM
+            DESKTOP: WASD MOVE · MOUSE LOOK (ACT II FPS) · SHIFT BOOST · SPACE DASH/UP · LMB FIRE · E SPECIAL · C CAM
           </div>
         </div>
       </div>
@@ -117,6 +122,9 @@
           <div class="reticle-dot"></div>
         </div>
 
+        <!-- FPS hit-marker ticks + pointer-lock hint (Act II) -->
+        <div id="hud-hitmarker" class="hidden"><i></i><i></i><i></i><i></i></div>
+        <div id="fps-lock-hint" class="hidden">CLICK TO LOCK AIM · DRAG TO LOOK · ESC TO UNLOCK</div>
         <!-- Bracketed Event Callout -->
         <div id="hud-callout" class="hidden"></div>
 
